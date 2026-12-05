@@ -227,12 +227,12 @@ export const PlanCard = ({ plan, user, onPaymentSuccess, onPaymentError }) => {
         border: isGold
           ? '1.5px solid rgba(245, 158, 11, 0.45)'
           : isSilver
-          ? '1.5px solid rgba(244, 114, 182, 0.45)'
+          ? '1.5px solid rgba(163, 59, 75, 0.35)'
           : '1px solid var(--border-glass)',
         boxShadow: isGold
           ? '0 10px 30px rgba(245, 158, 11, 0.12)'
           : isSilver
-          ? '0 10px 30px rgba(244, 114, 182, 0.12)'
+          ? '0 8px 24px rgba(68, 42, 37, 0.08)'
           : undefined
       }}
     >
@@ -258,13 +258,13 @@ export const PlanCard = ({ plan, user, onPaymentSuccess, onPaymentError }) => {
           position: 'absolute',
           top: '-12px',
           right: '24px',
-          background: 'linear-gradient(135deg, #F472B6, #FB7185)',
+          background: 'var(--primary)',
           color: '#ffffff',
           fontSize: '0.72rem',
           fontWeight: 800,
           padding: '4px 12px',
           borderRadius: 'var(--radius-full)',
-          boxShadow: '0 4px 10px rgba(244, 114, 182, 0.35)'
+          boxShadow: '0 4px 10px rgba(88, 39, 45, 0.15)'
         }}>
           MOST POPULAR
         </div>
@@ -280,7 +280,7 @@ export const PlanCard = ({ plan, user, onPaymentSuccess, onPaymentError }) => {
             background: isGold
               ? 'rgba(245, 158, 11, 0.12)'
               : isSilver
-              ? 'rgba(244, 114, 182, 0.12)'
+              ? 'var(--primary-light)'
               : 'rgba(0, 0, 0, 0.04)',
             display: 'flex',
             alignItems: 'center',
@@ -319,14 +319,14 @@ export const PlanCard = ({ plan, user, onPaymentSuccess, onPaymentError }) => {
                       ? `1.5px solid ${isGold ? 'var(--accent-gold)' : 'var(--primary)'}`
                       : '1px solid var(--border-glass)',
                     background: selectedDuration === d.hours
-                      ? (isGold ? 'rgba(245, 158, 11, 0.12)' : 'rgba(244, 114, 182, 0.14)')
+                      ? (isGold ? 'rgba(165, 109, 44, 0.12)' : 'var(--primary-light)')
                       : '#FFFFFF',
                     color: selectedDuration === d.hours ? 'var(--text-main)' : 'var(--text-muted)',
                     fontSize: '0.82rem',
                     fontWeight: 600,
                     cursor: 'pointer',
                     transition: 'all 0.2s',
-                    boxShadow: selectedDuration === d.hours ? '0 2px 6px rgba(244, 114, 182, 0.15)' : undefined
+                    boxShadow: selectedDuration === d.hours ? '0 2px 6px rgba(68, 42, 37, 0.08)' : undefined
                   }}
                 >
                   {d.label}
@@ -461,7 +461,7 @@ export const PlanCard = ({ plan, user, onPaymentSuccess, onPaymentError }) => {
                     setUpiQrExpiresAt(null);
                   }
                 }}
-                style={{ minHeight: '76px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '7px', padding: '10px 8px', borderRadius: '8px', border: selectedPaymentMethod === option.id ? '1.5px solid var(--primary)' : '1px solid var(--border-glass)', background: selectedPaymentMethod === option.id ? 'rgba(244, 114, 182, 0.1)' : '#FFFFFF', color: 'var(--text-main)', fontWeight: 700, cursor: 'pointer' }}
+                style={{ minHeight: '76px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '7px', padding: '10px 8px', borderRadius: '8px', border: selectedPaymentMethod === option.id ? '1.5px solid var(--primary)' : '1px solid var(--border-glass)', background: selectedPaymentMethod === option.id ? 'var(--primary-light)' : '#FFFFFF', color: 'var(--text-main)', fontWeight: 700, cursor: 'pointer' }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
                   {option.id === 'upi' ? <Smartphone size={18} /> : <CreditCard size={18} />}

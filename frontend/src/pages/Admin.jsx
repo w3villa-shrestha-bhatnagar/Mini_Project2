@@ -292,7 +292,7 @@ export const Admin = () => {
       )}
 
       {/* User Listing Section (6.2 - 6.5) */}
-      <div className="glass-panel" style={{ padding: '28px', background: '#FFFFFF', boxShadow: '0 4px 20px rgba(220, 150, 175, 0.08)' }}>
+      <div className="glass-panel admin-users-panel" style={{ padding: '24px', background: '#FFFFFF', boxShadow: 'var(--shadow-card)' }}>
         {/* Search and Filters Bar */}
         <div style={{
           display: 'flex',

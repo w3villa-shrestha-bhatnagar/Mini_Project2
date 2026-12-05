@@ -288,13 +288,13 @@ export const CartDrawer = () => {
             margin: '16px 0',
             padding: '10px 14px',
             borderRadius: 'var(--radius-sm)',
-            background: 'rgba(244, 114, 182, 0.12)',
-            border: '1px solid rgba(244, 114, 182, 0.3)',
+            background: 'var(--primary-light)',
+            border: '1px solid #e6d0cc',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             fontSize: '0.82rem',
-            color: '#BE185D'
+            color: 'var(--primary)'
           }}>
             <span>Get up to 25% OFF instantly with VIP Plan</span>
             <Link to="/plans" onClick={() => setIsCartOpen(false)} style={{ color: 'var(--primary)', fontWeight: 700 }}>
@@ -392,7 +392,7 @@ export const CartDrawer = () => {
                     display: 'flex',
                     gap: '14px',
                     padding: '12px',
-                    background: '#FAF7F5',
+                    background: 'var(--bg-surface-elevated)',
                     border: '1px solid var(--border-glass)',
                     borderRadius: 'var(--radius-md)'
                   }}

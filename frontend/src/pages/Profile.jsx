@@ -154,7 +154,7 @@ export const Profile = () => {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '32px' }}>
+      <div className="profile-layout" style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '24px' }}>
         {/* Left Column: Avatar & Membership Box */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Avatar Card (Cloudinary 4.1) */}

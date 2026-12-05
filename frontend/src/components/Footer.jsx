@@ -5,7 +5,7 @@ import { Sparkles, Shield, Clock, CreditCard } from 'lucide-react';
 export const Footer = () => {
   return (
     <footer style={{
-      background: '#F5EEEB',
+      background: 'var(--bg-surface-elevated)',
       borderTop: '1px solid var(--border-glass)',
       padding: '60px 0 30px',
       marginTop: '80px'
@@ -21,7 +21,7 @@ export const Footer = () => {
           marginBottom: '40px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={{ padding: '10px', background: 'rgba(244, 114, 182, 0.15)', borderRadius: '12px', color: 'var(--primary)' }}>
+            <div style={{ padding: '10px', background: 'var(--primary-light)', borderRadius: '8px', color: 'var(--primary)' }}>
               <Clock size={22} />
             </div>
             <div>

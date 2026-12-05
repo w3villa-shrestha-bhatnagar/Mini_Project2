@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Sparkles, Mail, Lock, ArrowRight, AlertCircle, CheckCircle, RefreshCw, Shield } from 'lucide-react';
 
@@ -14,6 +14,8 @@ export const Login = () => {
 
   const { login, socialLogin, resendVerification } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [authNotice] = useState(location.state?.authNotice || '');
 
   const handleStandardLogin = async (e) => {
     e.preventDefault();
@@ -174,20 +176,30 @@ export const Login = () => {
   };
 
   return (
-    <div className="container" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px' }}>
-      <div className="glass-panel" style={{ maxWidth: '460px', width: '100%', padding: '40px 32px', background: '#FFFFFF', boxShadow: '0 20px 40px -15px rgba(220, 140, 165, 0.12)' }}>
+    <div className="container auth-page">
+      <div className="auth-layout">
+        <aside className="auth-visual auth-visual-login">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1100&q=85" alt="A considered timepiece from AuraMart" />
+          <div className="auth-visual-top"><Sparkles size={18} /><span>AURAMART / MEMBER ACCESS</span></div>
+          <div className="auth-visual-copy">
+            <span>RETURN TO YOUR EDIT</span>
+            <h2>Everyday, a little more considered.</h2>
+          </div>
+          <div className="auth-visual-bottom"><span>OBJECTS WITH INTENTION</span><span>NO. 01 — 03</span></div>
+        </aside>
+        <div className="glass-panel auth-form-panel" style={{ maxWidth: '500px', width: '100%', padding: '40px 38px', background: '#FFFFFF' }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
           <div style={{
             width: '46px',
             height: '46px',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, #F472B6, #FB7185)',
+            background: 'var(--primary)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
             marginBottom: '16px',
-            boxShadow: '0 4px 16px rgba(244, 114, 182, 0.35)'
+            boxShadow: '0 3px 9px rgba(88, 39, 45, 0.18)'
           }}>
             <Sparkles size={24} color="#fff" />
           </div>
@@ -253,6 +265,12 @@ export const Login = () => {
           }}>
             <AlertCircle size={18} style={{ flexShrink: 0 }} />
             <span>{error}</span>
+          </div>
+        )}
+
+        {authNotice && (
+          <div role="status" style={{ padding: '12px 16px', marginBottom: '20px', borderRadius: '8px', background: 'var(--primary-light)', border: '1px solid var(--border-focus)', color: 'var(--text-main)', fontSize: '0.88rem' }}>
+            {authNotice}
           </div>
         )}
 
@@ -367,6 +385,7 @@ export const Login = () => {
           <Link to="/signup" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}>
             Create one
           </Link>
+        </div>
         </div>
       </div>
     </div>

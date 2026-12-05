@@ -10,12 +10,12 @@ export const Stores = () => {
           width: '52px',
           height: '52px',
           borderRadius: '14px',
-          background: 'linear-gradient(135deg, #ec4899, #f43f5e)',
+          background: 'var(--primary)',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
           marginBottom: '16px',
-          boxShadow: '0 0 24px rgba(236, 72, 153, 0.4)'
+          boxShadow: '0 4px 12px rgba(88, 39, 45, 0.16)'
         }}>
           <MapPin size={26} color="#fff" />
         </div>
