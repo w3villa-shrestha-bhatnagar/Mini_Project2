@@ -2,10 +2,11 @@ import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
-import { ShoppingBag, ShieldCheck, User, LogOut, Sparkles, Crown } from 'lucide-react';
+import { ShoppingBag, ShieldCheck, User, LogOut, Sparkles, Crown, Menu, X } from 'lucide-react';
 
 export const Navbar = () => {
   const [showLogoutConfirmation, setShowLogoutConfirmation] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { totalCount, setIsCartOpen } = useCart();
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export const Navbar = () => {
 
   return (
     <>
-    <nav style={{
+    <nav className="site-nav" style={{
       position: 'fixed',
       top: 0,
       left: 0,
@@ -59,18 +60,18 @@ export const Navbar = () => {
       alignItems: 'center',
       boxShadow: '0 2px 10px rgba(220, 150, 175, 0.05)'
     }}>
-      <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+      <div className="container site-nav-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
         {/* Brand */}
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', color: 'var(--text-main)' }}>
           <div style={{
             width: '38px',
             height: '38px',
             borderRadius: '10px',
-            background: 'linear-gradient(135deg, #F472B6, #FB7185)',
+            background: 'var(--primary)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 4px 14px rgba(244, 114, 182, 0.35)'
+            boxShadow: '0 3px 9px rgba(88, 39, 45, 0.18)'
           }}>
             <Sparkles size={20} color="#fff" />
           </div>
@@ -85,7 +86,17 @@ export const Navbar = () => {
         </Link>
 
         {/* Center Nav Links */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+        <div className="site-navigation">
+          <button
+            type="button"
+            className="site-menu-toggle"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(open => !open)}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <div className={`site-nav-links${mobileMenuOpen ? ' is-open' : ''}`} onClick={() => setMobileMenuOpen(false)}>
           <Link
             to="/"
             style={{
@@ -150,12 +161,13 @@ export const Navbar = () => {
             <Crown size={15} color={isActive('/plans') ? 'var(--primary)' : 'var(--accent-gold)'} />
             VIP Plans
           </Link>
+          </div>
         </div>
 
         {/* Right Nav Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div className="site-nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {/* Cart Icon Button */}
-          {isAuthenticated && <button
+          {isAuthenticated && <button className="site-cart-button"
             onClick={() => setIsCartOpen(true)}
             style={{
               position: 'relative',

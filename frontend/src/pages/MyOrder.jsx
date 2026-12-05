@@ -14,11 +14,11 @@ export const MyOrder = () => {
             width: '52px',
             height: '52px',
             borderRadius: '14px',
-            background: 'linear-gradient(135deg, #3b82f6, #2563eb)',
+            background: 'var(--primary)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 0 24px rgba(59, 130, 246, 0.25)'
+            boxShadow: '0 4px 12px rgba(88, 39, 45, 0.16)'
           }}>
             <ShoppingBag size={24} color="#fff" />
           </div>

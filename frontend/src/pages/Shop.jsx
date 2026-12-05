@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 
-const CATEGORIES = ["All", "Electronics", "Accessories", "Fashion", "Home Decor"];
+const CATEGORIES = ["All", "Electronics", "Accessories", "Fashion", "Home Decor", "Home Essentials", "Wellness", "Beauty", "Furniture"];
 
 export const Shop = () => {
   const [products, setProducts] = useState([]);
@@ -33,22 +33,24 @@ export const Shop = () => {
   }, [selectedCategory, searchTerm]);
 
   return (
-    <div className="container" style={{ paddingBottom: '80px' }}>
+    <div className="container shop-page" style={{ paddingBottom: '80px' }}>
       {/* Header Banner */}
-      <div style={{ padding: '40px 0 30px' }}>
-        <h1 style={{ fontSize: '2.5rem', marginBottom: '8px' }}>Exclusive Collection</h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
-          Discover state-of-the-art electronics, horology, and elevated accessories.
-        </p>
+      <div className="shop-heading">
+        <div>
+          <span className="section-eyebrow">The Aura edit / 2026</span>
+          <h1>Objects for everyday.</h1>
+          <p>Considered design, useful details, and pieces made to be lived with.</p>
+        </div>
+        <div className="shop-count"><strong>{products.length.toString().padStart(2, '0')}</strong><span>pieces in collection</span></div>
 
         {/* Tier Discount Banner */}
         {plan !== 'free' ? (
           <div style={{
             marginTop: '20px',
             padding: '12px 20px',
-            background: 'rgba(16, 185, 129, 0.1)',
-            border: '1px solid rgba(16, 185, 129, 0.25)',
-            borderRadius: 'var(--radius-md)',
+            background: '#edf2eb',
+            border: '1px solid #d5dfd1',
+            borderRadius: 'var(--radius-sm)',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
@@ -64,15 +66,15 @@ export const Shop = () => {
           <div style={{
             marginTop: '20px',
             padding: '12px 20px',
-            background: 'rgba(244, 114, 182, 0.12)',
-            border: '1px solid rgba(244, 114, 182, 0.3)',
-            borderRadius: 'var(--radius-md)',
+            background: 'var(--primary-light)',
+            border: '1px solid #e6d0cc',
+            borderRadius: 'var(--radius-sm)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '10px',
-            color: '#BE185D',
+            color: 'var(--text-main)',
             fontSize: '0.92rem'
           }}>
             <span>Want up to 25% off these prices? Get a time-limited VIP Pass.</span>
@@ -84,7 +86,7 @@ export const Shop = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div style={{
+      <div className="shop-toolbar" style={{
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'center',
@@ -94,26 +96,26 @@ export const Shop = () => {
         padding: '18px 24px',
         background: '#FFFFFF',
         border: '1px solid var(--border-glass)',
-        borderRadius: 'var(--radius-lg)',
-        boxShadow: '0 4px 15px rgba(220, 150, 175, 0.05)'
+        borderRadius: 'var(--radius-md)',
+        boxShadow: 'none'
       }}>
         {/* Category Pills */}
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div className="shop-categories" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {CATEGORIES.map(cat => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               style={{
-                background: selectedCategory === cat ? 'linear-gradient(135deg, #F472B6, #FB7185)' : '#FFFFFF',
+                background: selectedCategory === cat ? 'var(--text-main)' : 'transparent',
                 color: selectedCategory === cat ? '#FFFFFF' : 'var(--text-muted)',
                 fontWeight: 600,
                 fontSize: '0.85rem',
-                padding: '8px 16px',
-                borderRadius: 'var(--radius-full)',
+                padding: '8px 12px',
+                borderRadius: '6px',
                 border: selectedCategory === cat ? 'none' : '1px solid var(--border-glass)',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                boxShadow: selectedCategory === cat ? '0 4px 12px rgba(244, 114, 182, 0.3)' : 'none'
+                boxShadow: 'none'
               }}
             >
               {cat}
@@ -122,7 +124,7 @@ export const Shop = () => {
         </div>
 
         {/* Search input */}
-        <div style={{ position: 'relative', width: '280px', maxWidth: '100%' }}>
+        <div style={{ position: 'relative', width: '280px', maxWidth: '100%', flex: '0 1 280px' }}>
           <Search size={16} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--text-subtle)' }} />
           <input
             type="text"

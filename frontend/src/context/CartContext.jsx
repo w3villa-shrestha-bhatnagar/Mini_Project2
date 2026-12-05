@@ -4,12 +4,13 @@ import { useAuth } from './AuthContext';
 const CartContext = createContext(null);
 
 const getCartStorageKey = (user) => {
-  if (!user) return 'auramart_cart_guest';
+  if (!user) return null;
   const userId = user.id || user._id || user.email;
   return `auramart_cart_user_${encodeURIComponent(String(userId))}`;
 };
 
 const readCartItems = (storageKey) => {
+  if (!storageKey) return [];
   try {
     return JSON.parse(localStorage.getItem(storageKey) || '[]');
   } catch {
@@ -39,13 +40,14 @@ export const CartProvider = ({ children }) => {
   }, [cartState.storageKey, cartStorageKey]);
 
   useEffect(() => {
-    if (cartState.storageKey === cartStorageKey) {
+    if (cartStorageKey && cartState.storageKey === cartStorageKey) {
       localStorage.setItem(cartStorageKey, JSON.stringify(cartState.items));
     }
   }, [cartState, cartStorageKey]);
 
   useEffect(() => {
     localStorage.removeItem('auramart_cart');
+    localStorage.removeItem('auramart_cart_guest');
   }, []);
 
   const setItems = (updateItems) => {
@@ -71,6 +73,8 @@ export const CartProvider = ({ children }) => {
   }, []);
 
   const addToCart = (product) => {
+    if (!user) return false;
+
     setItems(prev => {
       const existing = prev.find(i => i.id === product.id);
       if (existing) {
@@ -81,6 +85,7 @@ export const CartProvider = ({ children }) => {
     setLastAddedProduct(product.title);
     setCartAddVersion(version => version + 1);
     setIsCartOpen(true);
+    return true;
   };
 
   const removeFromCart = (productId) => {
