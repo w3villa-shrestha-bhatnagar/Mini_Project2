@@ -4,7 +4,7 @@ import { AddressMap } from '../components/AddressMap';
 import { Camera, Download, Save, Clock, Crown, Sparkles, ShieldCheck, Mail, Phone, MapPin, CheckCircle, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+import { API_URL } from '../api';
 
 export const Profile = () => {
   const { user, updateProfile, uploadAvatar, refreshUser } = useAuth();

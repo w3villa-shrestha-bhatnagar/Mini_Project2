@@ -7,7 +7,7 @@ import {
   DollarSign, UserCheck, UserX, Trash2, Edit, AlertCircle, RefreshCw
 } from 'lucide-react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+import { API_URL } from '../api';
 
 export const Admin = () => {
   const { user, isAdmin } = useAuth();

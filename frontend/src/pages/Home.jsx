@@ -4,7 +4,7 @@ import { Sparkles, Crown, ArrowRight, Shield, Zap } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { useAuth } from '../context/AuthContext';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+import { API_URL } from '../api';
 
 export const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
