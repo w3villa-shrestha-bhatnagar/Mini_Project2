@@ -72,13 +72,10 @@ def run_tests():
 
         # 6. Social Login with Account Merge (Requirement 1.1)
         # We simulate Google login using the SAME email: testuser_alex@example.com
-        social_payload = {
-            "provider": "google",
-            "token": f"mock_google___{test_email}___Alex Google Mercer",
-            "email": test_email,
-            "name": "Alex Google Mercer"
-        }
-        resp = client.post("/api/auth/social-login", json=social_payload)
+        social_payload = {"provider": "google", "token": "test-id-token"}
+        claims = {"email": test_email, "name": "Alex Google Mercer", "sub": "test-google"}
+        with patch("app.routes.auth.verify_google_token", return_value=claims):
+            resp = client.post("/api/auth/social-login", json=social_payload)
         assert resp.status_code == 200, f"Social merge failed: {resp.text}"
         merge_data = resp.json()
         assert merge_data.get("is_merged") is True, "Should identify existing account and merge!"

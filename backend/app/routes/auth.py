@@ -260,20 +260,7 @@ async def social_login(payload: SocialLogin):
         )
 
     if not social_info:
-        # Fallback to payload email if test token provided
-        if payload.email:
-            social_info = {
-                "email": payload.email.lower().strip(),
-                "name": payload.name or "Social User",
-                "sub": f"{provider}_{payload.email}",
-                "picture": payload.avatar or f"https://api.dicebear.com/7.x/avataaars/svg?seed={payload.name or 'User'}",
-                "provider": provider
-            }
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Failed to authenticate with {provider.title()}. Please check credentials."
-            )
+        raise HTTPException(status_code=401, detail="Social sign-in failed. Please try again.")
 
     email = social_info["email"].lower().strip()
     now_iso = datetime.now(timezone.utc).isoformat()

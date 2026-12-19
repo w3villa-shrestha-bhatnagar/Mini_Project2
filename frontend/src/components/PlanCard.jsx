@@ -4,7 +4,7 @@ import { siPhonepe, siPaytm } from 'simple-icons';
 import QRCode from 'qrcode';
 import confetti from 'canvas-confetti';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+import { API_URL } from '../api';
 
 const BrandIcon = ({ icon }) => (
   <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" focusable="false">

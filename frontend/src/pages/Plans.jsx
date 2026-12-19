@@ -3,7 +3,7 @@ import { PlanCard } from '../components/PlanCard';
 import { useAuth } from '../context/AuthContext';
 import { Crown, Sparkles, Clock, AlertCircle, CheckCircle, ShieldAlert } from 'lucide-react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+import { API_URL } from '../api';
 
 export const Plans = () => {
   const [plans, setPlans] = useState([]);
